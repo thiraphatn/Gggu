@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071126">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>Galaxy Guardian</title>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div><b>🚀 GALAXY GUARDIAN</b><small>ภารกิจพิทักษ์จักรวาล</small></div>
+    <div class="coins">🪙 <span id="coins">0</span></div>
+  </header>
+
+  <main id="menu" class="screen">
+    <section class="hero card">
+      <h1>Galaxy Guardian</h1>
+      <p>ยิงวัตถุอวกาศก่อนข้ามเส้นป้องกัน พร้อมเรียนรู้ข้อมูลจริงของจักรวาล</p>
+      <button class="primary" onclick="showMode()">🚀 เริ่มภารกิจ</button>
+    </section>
+    <section class="grid4">
+      <button class="card menuBtn" onclick="showMode()">🎮 เล่นเกม</button>
+      <button class="card menuBtn" onclick="showSkins()">🛸 สกินยาน</button>
+      <button class="card menuBtn" onclick="showCodex()">🔭 สารานุกรม</button>
+      <button class="card menuBtn" onclick="showHow()">❔ วิธีเล่น</button>
+    </section>
+  </main>
+
+  <main id="mode" class="screen hidden">
+    <h2>เลือกโหมดภารกิจ</h2>
+    <div class="modes">
+      <button class="card mode" onclick="startGame(0)">🌌 ระบบสุริยะ<br><small>เริ่มต้น</small></button>
+      <button class="card mode" onclick="startGame(1)">🌠 ห้วงดาวลึก<br><small>เร็วขึ้น</small></button>
+      <button class="card mode" onclick="startGame(2)">🌀 กาแล็กซี<br><small>มอนสเตอร์พิเศษ</small></button>
+      <button class="card mode" onclick="startGame(3)">☄️ จักรวาลโกลาหล<br><small>ยากที่สุด</small></button>
+    </div>
+    <button class="secondary" onclick="backMenu()">← กลับ</button>
+  </main>
+
+  <main id="game" class="screen hidden">
+    <div class="hud">
+      <span>❤️ <b id="hp">5</b></span>
+      <span>⏱️ <b id="time">60</b></span>
+      <span>⭐ <b id="score">0</b></span>
+      <span>🎯 <b id="combo">0</b></span>
+    </div>
+    <div id="arena">
+      <div class="stars"></div>
+      <div id="enemies"></div>
+      <div id="ship">🚀</div>
+      <div id="dangerLine"><span>เส้นป้องกันโลก</span></div>
+      <div id="controls">
+        <button onpointerdown="move(-1)">◀</button>
+        <button onpointerdown="shoot()">🔥 ยิง</button>
+        <button onpointerdown="move(1)">▶</button>
+      </div>
+    </div>
+    <button class="secondary" onclick="quitGame()">ออกจากเกม</button>
+  </main>
+
+  <main id="skins" class="screen hidden"><h2>🛸 โรงเก็บยาน</h2><div id="skinList" class="cards"></div><button class="secondary" onclick="backMenu()">← กลับ</button></main>
+  <main id="codex" class="screen hidden"><h2>🔭 สารานุกรมอวกาศ</h2><div id="codexList" class="cards"></div><button class="secondary" onclick="backMenu()">← กลับ</button></main>
+  <main id="how" class="screen hidden"><h2>❔ วิธีเล่น</h2><div class="card info">
+    <p>• ขยับยานได้เฉพาะซ้าย/ขวา และกดยิงเพื่อทำลายเป้าหมาย</p>
+    <p>• หากมอนสเตอร์ผ่านเส้นป้องกัน จะเสีย ❤️ 1</p>
+    <p>• ทุก 3 ตัวที่ทำลายได้ จะหยุดเกมและแสดงข้อมูลวิทยาศาสตร์</p>
+    <p>• เก็บ 🪙 เพื่อซื้อสกินยาน สกินแต่ละแบบมีสกิลแตกต่างกัน</p>
+    <p>• มอนสเตอร์แต่ละชนิดมีความสามารถและข้อมูลจริงแตกต่างกัน</p>
+  </div><button class="secondary" onclick="backMenu()">← กลับ</button></main>
+</div>
+<div id="modal" class="modal hidden"><div class="modalBox"><div id="modalContent"></div><button class="primary" onclick="resume()">▶ เล่นต่อ</button></div></div>
+<script src="app.js"></script>
+</body>
+</html>
